@@ -3,14 +3,30 @@
 <head>
 <meta charset="utf-8">
 <title>Amelie Studios LLC</title>
+<meta name="robots" content="noindex">
 <script>
-  // Old links like ameliestudios.com/b/XXXX went to the Payhip store.
-  // The store lives at www.ameliestudios.com (Payhip custom domain). Send any
-  // address this site does not have on to the same path there.
-  location.replace("https://www.ameliestudios.com" + location.pathname + location.search + location.hash);
+  // Old addresses like ameliestudios.com/b/XXXX were Payhip store links.
+  // www.ameliestudios.com forwards here, so the old redirect to www looped.
+  // Longform Box (now PageWright) links, including the Buy menu of installed
+  // Longform Box trial apps, go to the PageWright page. Every other old
+  // address (books and the rest) goes to the store at shop.ameliestudios.com.
+  var lfb = ["UXYzu","jVkC9","iwPZy","mC2ya","SLf9X","hfstT","Ke6U9",
+             "RPnmC","Hhs84","FnxXv","AOFDi","bGLho","bMwr2"];
+  // Retired listings -> current replacement (Eqeg3 old Spanish edition -> Igars)
+  var moved = {"Eqeg3": "Igars"};
+  var r = location.pathname.match(/^\/(?:b|preview)\/([A-Za-z0-9]+)/);
+  if (r && moved[r[1]]) { location.replace("https://shop.ameliestudios.com/b/" + moved[r[1]]); }
+  var m = location.pathname.match(/^\/b\/([A-Za-z0-9]+)/);
+  if (r && moved[r[1]]) { /* handled above */ }
+  else if (m && lfb.indexOf(m[1]) !== -1) {
+    location.replace("https://ameliestudios.com/pagewright/");
+  } else {
+    location.replace("https://shop.ameliestudios.com" + location.pathname + location.search + location.hash);
+  }
 </script>
 </head>
 <body>
-<p>Taking you to the <a href="https://www.ameliestudios.com">Amelie Studios store</a>...</p>
+<p>Taking you to <a href="https://shop.ameliestudios.com/">the Amelie Studios store</a>
+   or <a href="https://ameliestudios.com/pagewright/">PageWright</a>...</p>
 </body>
 </html>
